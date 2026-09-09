@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARICYCLE Control Center</title>
+  <link rel="icon" type="image/png" href="/assets/maricycle-logo-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/refinements.css">
+</head>
+<body class="app-loading">
+  <div class="app-loader" id="app-loader" role="status" aria-live="polite" aria-label="Loading MARICYCLE">
+    <div class="loader-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="loader-logo-panel">
+      <img class="loader-logo" src="/assets/maricycle-loader-original-v2.gif" data-fallback="/assets/maricycle-logo-transparent.png" alt="MARICYCLE">
+      <span class="loader-corner top-left" aria-hidden="true"></span>
+      <span class="loader-corner top-right" aria-hidden="true"></span>
+      <span class="loader-corner bottom-left" aria-hidden="true"></span>
+      <span class="loader-corner bottom-right" aria-hidden="true"></span>
+    </div>
+    <div class="loader-progress" aria-hidden="true"><span></span></div>
+    <p>INITIALIZING</p>
+  </div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="MARICYCLE home">
+        <img class="brand-logo" src="/assets/maricycle-logo-transparent.png" alt="">
+        <span><strong>MARI</strong>CYCLE</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a class="nav-item active" href="#overview" data-page="overview"><span>⌁</span> Command center</a>
+        <a class="nav-item" href="#operations" data-page="operations"><span>⇄</span> Process & alarms <b class="nav-count">2</b></a>
+        <a class="nav-item" href="#trends" data-page="trends"><span>⌇</span> Analytics</a>
+        <a class="nav-item" href="#remote" data-page="remote"><span>◎</span> Remote control</a>
+        <a class="nav-item" href="#mission" data-page="mission"><span>⌖</span> Mission & navigation</a>
+        <a class="nav-item" href="#ai" data-page="ai"><span>✦</span> Intelligence</a>
+        <a class="nav-item" href="#maintenance" data-page="maintenance"><span>◇</span> Maintenance</a>
+        <a class="nav-item" href="#reports" data-page="reports"><span>▤</span> Reports</a>
+      </nav>
+
+      <div class="site-card">
+        <div class="signal"><i></i><i></i><i></i><i></i></div>
+        <div><span>Edge connection</span><strong id="edge-latency">Online · 38 ms</strong></div>
+      </div>
+      <div class="profile">
+        <span class="avatar">RS</span>
+        <div><strong>Rendy Syahputra</strong><small>Supervisor</small></div>
+      </div>
+    </aside>
+
+    <main id="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CONTROL ROOM / UNIT MC-01</p>
+          <h1>Command center</h1>
+        </div>
+        <div class="top-actions">
+          <div class="clock"><span>Local time</span><strong id="clock">--:--:--</strong></div>
+          <button class="fullscreen-button" id="fullscreen-toggle" aria-label="Enter fullscreen" title="Open full screen"><span aria-hidden="true">⛶</span><b>Full screen</b></button>
+          <div class="unit-status"><span class="unit-dot"></span><span><small>Unit</small>MC-01 · Kenjeran</span></div>
+        </div>
+      </header>
+
+      <div class="page-view" data-view="overview">
+      <section class="status-ribbon">
+        <div class="running"><span></span><div><small>System state</small><strong id="system-state">RUNNING</strong></div></div>
+        <div><small>Operating mode</small><strong>AUTO PROCESS</strong></div>
+        <div><small>Data freshness</small><strong class="good">LIVE · <span id="freshness">0.4</span>s</strong></div>
+        <div><small>Shift runtime</small><strong id="runtime">06:42:18</strong></div>
+        <div class="safety-state"><small>Safety loop</small><strong><span></span> ARMED</strong></div>
+        <button class="stop-button" id="stop-button"><span>■</span> Controlled stop</button>
+      </section>
+
+      <section class="kpi-grid">
+        <article class="kpi-card aqua">
+          <div class="card-label"><span>Water processed</span><b>↗ 8.4%</b></div>
+          <div class="kpi-value"><strong id="water-value">347.8</strong><span>m³<br><small>today</small></span></div>
+          <div class="sparkline" id="water-spark"></div>
+          <p>Target 500 m³ <span>69.6%</span></p><div class="progress"><i style="width:69.6%"></i></div>
+        </article>
+        <article class="kpi-card violet">
+          <div class="card-label"><span>Capture estimate</span><b>CALCULATED</b></div>
+          <div class="kpi-value"><strong id="capture-value">5.63</strong><span>kg<br><small>today</small></span></div>
+          <div class="sparkline" id="capture-spark"></div>
+          <p>Separation efficiency <span>78.6%</span></p><div class="progress"><i style="width:78.6%"></i></div>
+        </article>
+        <article class="kpi-card amber">
+          <div class="card-label"><span>Net power</span><b>↘ 1.2%</b></div>
+          <div class="kpi-value"><strong id="power-value">+12.4</strong><span>kW<br><small>recovered</small></span></div>
+          <div class="sparkline" id="power-spark"></div>
+          <p>Energy recovery <span>41.2%</span></p><div class="progress"><i style="width:41.2%"></i></div>
+        </article>
+        <article class="kpi-card blue">
+          <div class="card-label"><span><abbr class="term" title="Battery Energy Storage System">BESS</abbr> storage</span><b>HEALTHY</b></div>
+          <div class="kpi-value"><strong id="soc-value">76.4</strong><span>%<br><small><abbr class="term" title="State of Charge">SOC</abbr></small></span></div>
+          <div class="battery"><div style="width:76.4%"></div></div>
+          <p>Est. autonomy <span>09h 18m</span></p><div class="progress"><i style="width:76.4%"></i></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel process-panel">
+          <div class="panel-head">
+            <div><h2>System flow</h2></div>
+            <div class="legend"><span><i class="flow"></i>Active flow</span><span><i class="healthy"></i>Healthy</span><span><i class="warning"></i>Warning</span></div>
+          </div>
+          <div class="process-flow">
+            <button class="process-node active" data-subsystem="Capture conveyor"><i>01</i><span class="node-icon">≋</span><strong>Capture</strong><small>42.8 Hz · 3.2 A</small><em>HEALTHY</em></button>
+            <span class="connector active"><i></i></span>
+            <button class="process-node active" data-subsystem="Hydraulic transfer"><i>02</i><span class="node-icon">⇢</span><strong>Transfer</strong><small>21.4 L/min</small><em>HEALTHY</em></button>
+            <span class="connector active"><i></i></span>
+            <button class="process-node hot" data-subsystem="Thermal separation"><i>03</i><span class="node-icon">♨</span><strong>Separation</strong><small>96.2 °C · 1.3 bar</small><em>HEATING</em></button>
+            <span class="connector active"><i></i></span>
+            <button class="process-node warn" data-subsystem="Screw compactor"><i>04</i><span class="node-icon">⟳</span><strong>Compactor</strong><small>Torque 74%</small><em>WARNING</em></button>
+            <span class="connector"></span>
+            <button class="process-node" data-subsystem="Cake hopper"><i>05</i><span class="node-icon">▱</span><strong>Hopper</strong><small>Level 61%</small><em>STANDBY</em></button>
+          </div>
+          <div class="secondary-flow">
+            <div><span class="steam-line"></span><p>STEAM RECOVERY</p></div>
+            <button data-subsystem="Steam turbine"><span>◉</span><strong>Steam turbine</strong><small>18.7 kW · BESS 76.4%</small></button>
+            <span class="thin-connector"></span>
+            <button data-subsystem="Condensation unit"><span>◌</span><strong>Condensation</strong><small>Outlet 28.4 °C</small></button>
+            <span class="thin-connector"></span>
+            <button data-subsystem="Water discharge"><span>⇡</span><strong>Discharge</strong><small>Permissive OK</small></button>
+          </div>
+        </article>
+
+        <article class="panel alarm-panel">
+          <div class="panel-head">
+            <div><h2>Active alarms <span>2</span></h2></div>
+            <button class="text-button">View all →</button>
+          </div>
+          <div class="alarm-list">
+            <div class="alarm high">
+              <span class="alarm-icon">!</span><div><p><b>HIGH</b><time>09:41:22</time></p><strong>Compactor torque elevated</strong><small>SC-401 · Torque sustained above warning band</small></div><button class="ack">Acknowledge</button>
+            </div>
+            <div class="alarm warning">
+              <span class="alarm-icon">△</span><div><p><b>WARNING</b><time>09:37:08</time></p><strong>Condenser coolant flow low</strong><small>CD-601 · Current 18.2 L/min</small></div><button class="ack">Acknowledge</button>
+            </div>
+          </div>
+          <div class="alarm-summary"><span><i class="critical"></i>Critical <b>0</b></span><span><i class="high-dot"></i>High <b>1</b></span><span><i class="warning-dot"></i>Warning <b>1</b></span></div>
+        </article>
+
+        <article class="panel trends-panel">
+          <div class="panel-head">
+            <div><h2>Throughput & efficiency</h2></div>
+            <select aria-label="Trend range"><option>6 hours</option><option>24 hours</option><option>7 days</option></select>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+            <svg viewBox="0 0 700 190" preserveAspectRatio="none" aria-label="Throughput chart">
+              <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23d7bd" stop-opacity=".3"/><stop offset="1" stop-color="#23d7bd" stop-opacity="0"/></linearGradient></defs>
+              <g class="grid-lines"><line x1="0" y1="10" x2="700" y2="10"/><line x1="0" y1="52" x2="700" y2="52"/><line x1="0" y1="94" x2="700" y2="94"/><line x1="0" y1="136" x2="700" y2="136"/><line x1="0" y1="178" x2="700" y2="178"/></g>
+              <path class="area" d="M0,132 C55,125 82,118 120,114 S190,121 230,101 S310,82 350,88 S420,65 470,71 S550,61 600,43 S660,38 700,28 L700,180 L0,180Z"/>
+              <path class="line aqua-line" d="M0,132 C55,125 82,118 120,114 S190,121 230,101 S310,82 350,88 S420,65 470,71 S550,61 600,43 S660,38 700,28"/>
+              <path class="line violet-line" d="M0,58 C60,53 80,61 130,55 S205,62 250,50 S330,58 380,45 S470,54 520,43 S600,48 700,38"/>
+            </svg>
+            <div class="chart-x"><span>04:00</span><span>05:00</span><span>06:00</span><span>07:00</span><span>08:00</span><span>09:00</span><span>10:00</span></div>
+          </div>
+          <div class="chart-legend"><span><i class="aqua-dot"></i>Flow rate <b>64.8 m³/h</b></span><span><i class="violet-dot"></i>Separation efficiency <b>78.6%</b></span></div>
+        </article>
+      </section>
+      </div>
+
+      <section class="page-view feature-page operations-page" data-view="operations" hidden>
+        <div class="compact-page-head">
+          <div><h2>Process, energy & alarms</h2></div>
+          <label class="scenario-picker">Operating condition
+            <select id="incident-scenario">
+              <option value="compactor">Compactor torque high</option>
+              <option value="condenser">Condenser flow low</option>
+              <option value="turbine">Turbine speed unstable</option>
+              <option value="bess">BESS temperature high</option>
+              <option value="hopper">Cake hopper nearly full</option>
+              <option value="inlet">Inlet pressure low</option>
+              <option value="comms">PLC communication loss</option>
+              <option value="normal">Normal operation</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="operations-status warning" id="operations-status">
+          <span class="status-pulse"></span>
+          <div><strong id="incident-title">Compactor torque high</strong><small id="incident-note">SC-401 · Torque 82% for 24 seconds</small></div>
+          <b id="incident-severity">WARNING</b>
+        </div>
+
+        <article class="panel operations-process-panel">
+          <div class="panel-head"><div><h2>Machine line</h2></div><div class="flow-legend" aria-label="Flow types"><span class="water">Water</span><span class="residue">Residue</span><span class="steam">Steam</span><span class="electric">Electricity</span><span class="live-chip"><i></i> LIVE</span></div></div>
+          <div class="process-schematic">
+            <div class="process-core" aria-label="Primary treatment flow">
+              <button class="op-node" data-op-part="capture" data-subsystem="Electrostatic-assisted conveyor capture"><span class="stage-number">01</span><span class="node-icon">≋</span><strong>Electrostatic capture</strong><small>42.8 Hz · adhesion active</small><em>NORMAL</em></button>
+              <span class="op-link active flow-water" aria-hidden="true"><i></i></span>
+              <button class="op-node" data-op-part="inlet" data-subsystem="Hydraulic suction transfer"><span class="stage-number">02</span><span class="node-icon">⇢</span><strong>Hydraulic transfer</strong><small>2.4 bar · flow stable</small><em>NORMAL</em></button>
+              <span class="op-link active flow-water" aria-hidden="true"><i></i></span>
+              <button class="op-node heat" data-op-part="separator" data-subsystem="Thermal separation evaporative chamber"><span class="stage-number">03</span><span class="node-icon">♨</span><strong>Thermal separation</strong><small>96.2 °C · 1.3 bar</small><em>HEATING</em></button>
+            </div>
+
+            <div class="stream-split" aria-hidden="true"><span></span><b>OUTPUT STREAMS</b><span></span></div>
+
+            <div class="process-branches">
+              <section class="process-branch residue-branch" data-flow-path="residue">
+                <header><span>RESIDUE</span><strong>Solid handling</strong></header>
+                <div class="branch-track">
+                  <button class="op-node compact-node" data-op-part="compactor" data-subsystem="Screw compactor"><span class="stage-number">04A</span><span class="node-icon">⟳</span><strong>Screw compactor</strong><small>Torque 82%</small><em>NORMAL</em></button>
+                  <span class="op-link active flow-residue" aria-hidden="true"><i></i></span>
+                  <button class="op-node compact-node" data-op-part="hopper" data-subsystem="Cake hopper"><span class="stage-number">04B</span><span class="node-icon">▱</span><strong>Cake hopper</strong><small>Level 61%</small><em>STANDBY</em></button>
+                </div>
+              </section>
+
+              <section class="process-branch steam-branch" data-flow-path="steam">
+                <header><span>STEAM</span><strong>Energy recovery & water return</strong></header>
+                <div class="steam-track">
+                  <button class="op-node compact-node" data-op-part="turbine" data-subsystem="Steam-driven turbine generator"><span class="stage-number">05</span><span class="node-icon">◉</span><strong>Steam turbine</strong><small>3,420 RPM · 18.7 kW</small><em>GENERATING</em></button>
+                  <span class="op-link active flow-steam" aria-hidden="true"><i></i></span>
+                  <button class="op-node compact-node" data-op-part="condenser" data-subsystem="Condensation unit"><span class="stage-number">06A</span><span class="node-icon">◌</span><strong>Condensation</strong><small>18.2 L/min · 28.4 °C</small><em>NORMAL</em></button>
+                  <span class="op-link active flow-water" aria-hidden="true"><i></i></span>
+                  <button class="op-node compact-node" data-op-part="discharge" data-subsystem="Water discharge"><span class="stage-number">06B</span><span class="node-icon">⇡</span><strong>Water discharge</strong><small>Quality permissive OK</small><em>RELEASING</em></button>
+                  <div class="bess-drop"><span class="electric-link" aria-hidden="true"></span><button class="op-node bess-node" data-op-part="bess" data-subsystem="Battery energy storage system"><span class="node-icon">▥</span><strong><abbr class="term" title="Battery Energy Storage System">BESS</abbr></strong><small>76.4% <abbr class="term" title="State of Charge">SOC</abbr></small><em>CHARGING</em></button></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <div class="operations-lower-grid">
+          <article class="panel energy-panel">
+            <div class="panel-head"><div><h2>Power balance</h2></div><strong class="energy-net">+12.4 kW</strong></div>
+            <div class="energy-balance">
+              <div><span class="energy-icon solar">☀</span><small>Solar</small><strong>8.6 kW</strong><i style="--level:72%"></i></div>
+              <div><span class="energy-icon turbine">◉</span><small>Turbine</small><strong>18.7 kW</strong><i style="--level:86%"></i></div>
+              <div><span class="energy-icon load">ϟ</span><small>Process load</small><strong>14.9 kW</strong><i style="--level:58%"></i></div>
+              <div><span class="energy-icon battery-icon">▥</span><small><abbr class="term" title="Battery Energy Storage System">BESS</abbr></small><strong>76.4%</strong><i style="--level:76%"></i></div>
+            </div>
+            <div class="energy-footer"><span>Generated <b>27.3 kW</b></span><span>Consumed <b>14.9 kW</b></span><span>Autonomy <b>9h 18m</b></span></div>
+          </article>
+
+          <article class="panel operations-alarm-panel">
+            <div class="panel-head"><div><h2><span id="operations-alarm-count">2</span> active alarms</h2></div><button class="text-button" id="ack-all">Acknowledge all</button></div>
+            <div class="operations-alarm-list" id="operations-alarm-list">
+              <div class="alarm op-alarm" data-alarm="compactor"><span class="alarm-icon">!</span><div><p><b>HIGH</b><time>19:41:22</time></p><strong>Compactor torque elevated</strong><small>SC-401 · 82% for 24 s</small></div><button class="ack">Acknowledge</button></div>
+              <div class="alarm warning op-alarm" data-alarm="condenser"><span class="alarm-icon">△</span><div><p><b>WARNING</b><time>19:37:08</time></p><strong>Condenser coolant flow low</strong><small>CD-601 · 18.2 L/min</small></div><button class="ack">Acknowledge</button></div>
+            </div>
+            <div class="empty-alarms" id="empty-alarms" hidden><span>✓</span><strong>No active alarms</strong></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-view feature-page trends-page" data-view="trends" hidden>
+        <div class="compact-page-head"><div><h2>Trends & analytics</h2></div><div class="range-buttons"><button>24H</button><button class="active">7D</button><button>30D</button></div></div>
+        <div class="trend-kpis">
+          <article><small>Throughput</small><strong>64.8 <em>m³/h</em></strong><span>+8.4%</span></article>
+          <article><small>Separation</small><strong>78.6 <em>%</em></strong><span>+2.1%</span></article>
+          <article><small>Energy recovery</small><strong>41.2 <em>%</em></strong><span>+5.7%</span></article>
+          <article><small>Availability</small><strong>97.4 <em>%</em></strong><span class="neutral">−0.3%</span></article>
+        </div>
+        <article class="panel analytics-chart-panel">
+          <div class="panel-head"><div><h2>Throughput & efficiency</h2></div><div class="chart-key"><span><i></i>Throughput</span><span><i></i>Efficiency</span></div></div>
+          <div class="large-chart"><div class="chart-scale"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><svg viewBox="0 0 900 290" preserveAspectRatio="none"><g class="grid-lines"><line x1="0" y1="20" x2="900" y2="20"/><line x1="0" y1="85" x2="900" y2="85"/><line x1="0" y1="150" x2="900" y2="150"/><line x1="0" y1="215" x2="900" y2="215"/><line x1="0" y1="280" x2="900" y2="280"/></g><path class="analytics-area" d="M0 230 C90 220 125 170 205 185 S325 145 405 160 S530 118 610 132 S750 75 900 92 L900 280 L0 280Z"/><path class="analytics-line" d="M0 230 C90 220 125 170 205 185 S325 145 405 160 S530 118 610 132 S750 75 900 92"/><path class="analytics-line efficiency" d="M0 112 C80 105 140 116 205 102 S330 110 405 91 S540 101 610 84 S760 94 900 70"/></svg></div>
+          <div class="chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        </article>
+        <div class="analytics-bottom"><article class="panel"><div class="panel-head"><div><p class="eyebrow">EFFICIENCY</p><h2>Subsystem comparison</h2></div></div><div class="rank-list"><div><span>Capture</span><i><b style="width:91%"></b></i><strong>91%</strong></div><div><span>Separator</span><i><b style="width:79%"></b></i><strong>79%</strong></div><div><span>Compactor</span><i><b style="width:72%"></b></i><strong>72%</strong></div><div><span>Turbine</span><i><b style="width:86%"></b></i><strong>86%</strong></div></div></article><article class="panel analytics-note"><span>↗</span><div><small>BEST WINDOW</small><strong>06:00–09:00</strong><p>Throughput tertinggi dengan konsumsi 8% lebih rendah.</p></div></article></div>
+      </section>
+
+      <section class="page-view feature-page ai-page" data-view="ai" hidden>
+        <nav class="intelligence-tabs" aria-label="Intelligence sections">
+          <button class="active" data-intel-page="ai">AI advisor</button>
+          <button data-intel-page="automation">Automation</button>
+          <button data-intel-page="predictive">Predictive health</button>
+        </nav>
+        <div class="feature-hero ai-hero">
+          <div>
+            <h2>AI operations copilot</h2>
+            <p>Analyzes telemetry, alarms, and maintenance history to support faster operator decisions.</p>
+          </div>
+          <div class="ai-state"><span class="ai-orb">✦</span><div><small>AI advisory state</small><strong>ONLINE · READ ONLY</strong></div></div>
+        </div>
+
+        <div class="ai-grid">
+          <article class="panel ai-copilot-panel">
+            <div class="panel-head"><div><h2>Operational copilot</h2></div><span class="safe-badge">NO DIRECT CONTROL</span></div>
+            <div class="copilot-thread" id="copilot-thread">
+              <div class="copilot-message"><span>✦</span><div><strong>Morning operational brief</strong><p>MC-01 is stable. Compactor torque is rising and condenser coolant flow is below target. No active trip.</p><small>Based on 42 live tags · confidence 92%</small></div></div>
+            </div>
+            <div class="suggested-prompts">
+              <button>Why is torque rising?</button><button>Summarize today's efficiency</button><button>What needs inspection?</button>
+            </div>
+            <form class="copilot-input" id="copilot-form"><input id="copilot-query" placeholder="Ask about unit MC-01…" aria-label="Question for the AI copilot"><button>Ask AI →</button></form>
+          </article>
+
+          <article class="panel ai-insights-panel">
+            <div class="panel-head"><div><h2>Recommended actions</h2></div><span class="confidence">3 insights</span></div>
+            <div class="insight-card warning"><span>01</span><div><strong>Inspect compactor feed</strong><p>Torque rose 12% in 18 minutes, indicating uneven residue distribution.</p><small>HIGH IMPACT · 89% CONFIDENCE</small></div><button>Review</button></div>
+            <div class="insight-card"><span>02</span><div><strong>Optimize thermal setpoint</strong><p>Potential saving of 2.8 kWh per shift without reducing throughput.</p><small>ENERGY · 84% CONFIDENCE</small></div><button>Review</button></div>
+            <div class="insight-card"><span>03</span><div><strong>Schedule condenser inspection</strong><p>The flow trend recommends an inspection within 36 hours.</p><small>MAINTENANCE · 81% CONFIDENCE</small></div><button>Create task</button></div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="page-view feature-page automation-page" data-view="automation" hidden>
+        <nav class="intelligence-tabs" aria-label="Intelligence sections">
+          <button data-intel-page="ai">AI advisor</button>
+          <button class="active" data-intel-page="automation">Automation</button>
+          <button data-intel-page="predictive">Predictive health</button>
+        </nav>
+        <div class="compact-page-head"><div><h2>Guarded workflows</h2></div><button class="primary-compact" id="new-rule">New rule +</button></div>
+        <article class="panel automation-feature">
+          <div class="panel-head"><div><p class="eyebrow">RULE A-04</p><h2>Protect compactor from overload</h2></div><button class="automation-toggle" aria-label="Enable automation"><i></i></button></div>
+          <div class="automation-flow"><div><small>WHEN</small><strong>Torque above 78%</strong><em>for 20 seconds</em></div><span>→</span><div><small>CHECK</small><strong>PLC permissives</strong><em>healthy</em></div><span>→</span><div><small>THEN</small><strong>Reduce feed 8%</strong><em>operator approval</em></div></div>
+          <div class="automation-meta"><span><i></i> Test passed</span><span>Last test · 12 min ago</span><button class="secondary-compact automation-test">Run test</button></div>
+        </article>
+        <div class="rules-grid">
+          <article class="panel rule-card"><span class="rule-state active">ACTIVE</span><strong>Low battery protection</strong><p>BESS &lt; 25% → limit thermal load</p><small>Triggered 3 times</small></article>
+          <article class="panel rule-card"><span class="rule-state">DRAFT</span><strong>Condenser recovery</strong><p>Flow low → flush coolant line</p><small>Needs approval</small></article>
+          <article class="panel rule-card"><span class="rule-state active">ACTIVE</span><strong>Capture optimization</strong><p>High debris density → raise belt speed</p><small>Triggered 18 times</small></article>
+        </div>
+        <article class="panel automation-log"><div class="panel-head"><div><h2>Execution log</h2></div></div><div class="data-table"><div class="table-head"><span>Time</span><span>Rule</span><span>Action</span><span>Status</span></div><div><span>19:28:14</span><span>Capture optimization</span><span>Belt +4 Hz</span><b>COMPLETED</b></div><div><span>18:46:02</span><span>Low battery protection</span><span>Load −12%</span><b>COMPLETED</b></div><div><span>17:05:31</span><span>Compactor protection</span><span>Awaiting operator</span><b class="waiting">PENDING</b></div></div></article>
+      </section>
+
+      <section class="page-view feature-page predictive-page" data-view="predictive" hidden>
+        <nav class="intelligence-tabs" aria-label="Intelligence sections">
+          <button data-intel-page="ai">AI advisor</button>
+          <button data-intel-page="automation">Automation</button>
+          <button class="active" data-intel-page="predictive">Predictive health</button>
+        </nav>
+        <div class="compact-page-head"><div><h2>Asset risk forecast</h2></div><span class="live-chip"><i></i> UPDATED</span></div>
+        <div class="health-summary"><article><small>Fleet health</small><strong>89%</strong><span>GOOD</span></article><article><small>Attention</small><strong>1</strong><span class="amber-text">ASSET</span></article><article><small>Next service</small><strong>12d</strong><span>SCREW COMPACTOR</span></article></div>
+        <div class="predictive-grid">
+          <article class="panel health-panel"><div class="panel-head"><div><h2>Component health</h2></div></div><div class="health-row"><span>Hydraulic pump</span><div><i style="width:94%"></i></div><strong>GOOD</strong></div><div class="health-row"><span>Steam turbine</span><div><i style="width:91%"></i></div><strong>GOOD</strong></div><div class="health-row low"><span>Screw compactor</span><div><i style="width:54%"></i></div><strong>LOW</strong></div><div class="health-row"><span>BESS</span><div><i style="width:96%"></i></div><strong>GOOD</strong></div><div class="health-row"><span>Condenser</span><div><i style="width:88%"></i></div><strong>GOOD</strong></div></article>
+          <article class="panel forecast-panel"><div class="panel-head"><div><p class="eyebrow">FORECAST</p><h2>Screw compactor</h2></div><span class="confidence">84% confidence</span></div><div class="forecast-gauge"><div><span>68</span><small>RISK SCORE</small></div></div><ul><li><span>Torque trend</span><b>RISING</b></li><li><span>Bearing vibration</span><b>+6.2%</b></li><li><span>Estimated service</span><b>12 DAYS</b></li></ul><button class="primary-compact schedule-service">Schedule inspection</button></article>
+        </div>
+      </section>
+
+      <section class="page-view feature-page mission-page" data-view="mission" hidden>
+        <div class="compact-page-head"><div><h2>Mission planning</h2></div><button class="primary-compact" id="start-mission">Start mission</button></div>
+        <div class="mission-layout">
+          <article class="panel mission-map">
+            <div class="map-grid"><div class="geofence-ring"></div><span class="map-unit">MC-01<i></i></span><button class="waypoint w1">01</button><button class="waypoint w2">02</button><button class="waypoint w3">03</button><svg viewBox="0 0 700 440" preserveAspectRatio="none"><path d="M180 330 C240 280 300 300 350 220 S475 170 555 95"/></svg></div>
+            <div class="map-legend"><span><i></i> Planned route</span><span><i></i> Geofence</span><span>Coverage 2.8 km²</span></div>
+          </article>
+          <aside class="mission-side">
+            <article class="panel"><div class="panel-head"><div><p class="eyebrow">MISSION M-07</p><h2>Kenjeran sweep</h2></div><span class="control-lock">DRAFT</span></div><div class="mission-stats"><div><small>Distance</small><strong>4.6 km</strong></div><div><small>Duration</small><strong>01:42</strong></div><div><small>Energy</small><strong>18%</strong></div><div><small>Waypoints</small><strong>3</strong></div></div></article>
+            <article class="panel waypoint-list"><div class="panel-head"><div><h2>Waypoints</h2></div></div><div><span>01</span><p><strong>Collection zone A</strong><small>−7.2424, 112.7888</small></p><b>12 min</b></div><div><span>02</span><p><strong>Debris hotspot</strong><small>−7.2418, 112.7901</small></p><b>34 min</b></div><div><span>03</span><p><strong>Return point</strong><small>−7.2422, 112.7894</small></p><b>56 min</b></div></article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page-view feature-page maintenance-page" data-view="maintenance" hidden>
+        <div class="compact-page-head"><div><h2>Maintenance</h2></div><button class="primary-compact" id="new-work-order">New work order +</button></div>
+        <div class="maintenance-kpis"><article><span>◇</span><div><small>Asset health</small><strong>88%</strong></div></article><article><span>◷</span><div><small>Due this week</small><strong>3 tasks</strong></div></article><article><span>✓</span><div><small>Completed</small><strong>18 tasks</strong></div></article></div>
+        <article class="panel maintenance-table-panel"><div class="panel-head"><div><h2>Upcoming maintenance</h2></div><select><option>All assets</option><option>Due soon</option></select></div><div class="asset-table"><div class="table-head"><span>Asset</span><span>Condition</span><span>Due</span><span>Owner</span><span>Status</span></div><div><span><b>SC-401</b><small>Screw compactor</small></span><span class="condition medium">68%</span><span>12 Sep 2026</span><span>Mechanical</span><button>Inspect</button></div><div><span><b>CD-601</b><small>Condenser</small></span><span class="condition medium">74%</span><span>4 Sep 2026</span><span>Thermal</span><button>Scheduled</button></div><div><span><b>HP-201</b><small>Hydraulic pump</small></span><span class="condition good">92%</span><span>28 Sep 2026</span><span>Mechanical</span><button>Planned</button></div><div><span><b>BS-801</b><small>BESS</small></span><span class="condition good">96%</span><span>16 Oct 2026</span><span>Electrical</span><button>Planned</button></div></div></article>
+      </section>
+
+      <section class="page-view feature-page reports-page" data-view="reports" hidden>
+        <div class="compact-page-head"><div><h2>Operations archive</h2></div><button class="primary-compact" id="generate-report">Generate report</button></div>
+        <div class="report-cards"><button data-report="Shift summary"><span>▤</span><strong>Shift summary</strong><small>Operations, alarms, handover</small></button><button data-report="Energy performance"><span>ϟ</span><strong>Energy performance</strong><small>Generation, load, BESS</small></button><button data-report="Maintenance log"><span>◇</span><strong>Maintenance log</strong><small>Work orders and inspections</small></button></div>
+        <article class="panel report-table-panel"><div class="panel-head"><div><h2>Generated reports</h2></div><label class="report-search">⌕ <input placeholder="Search reports"></label></div><div class="data-table reports-table"><div class="table-head"><span>Report</span><span>Period</span><span>Created</span><span>Format</span></div><div><span><b>Daily operations</b><small>RPT-2026-0902</small></span><span>2 Sep 2026</span><span>19:10</span><button class="download-report">PDF ↓</button></div><div><span><b>Energy performance</b><small>RPT-2026-0835</small></span><span>25–31 Aug</span><span>1 Sep</span><button class="download-report">CSV ↓</button></div><div><span><b>Alarm audit</b><small>RPT-2026-0834</small></span><span>25–31 Aug</span><span>1 Sep</span><button class="download-report">PDF ↓</button></div></div></article>
+      </section>
+
+      <section class="page-view feature-page remote-page" data-view="remote" hidden>
+        <div class="remote-safety-banner"><span>REMOTE LINK</span><p>Control channel · MC-01</p><div><i></i> Link healthy</div></div>
+        <div class="remote-layout">
+          <article class="panel model-panel">
+            <div class="model-toolbar">
+              <div><h2>Digital twin</h2></div>
+              <div class="model-tools">
+                <div class="model-style-presets" aria-label="Model appearance"><button data-model-style="blueprint" class="active">Blueprint</button><button data-model-style="solid">Solid</button><button data-model-style="xray">X-Ray</button></div>
+                <div class="camera-presets" aria-label="Camera angle"><button data-camera="front">Front</button><button data-camera="top">Top</button><button data-camera="orbit" class="active">Orbit</button></div>
+              </div>
+            </div>
+            <div class="model-viewport" id="model-viewport">
+              <canvas id="model-canvas" aria-label="Interactive 3D model of MARICYCLE"></canvas>
+              <div class="model-loading" id="model-loading"><span></span><strong>Loading digital twin</strong><small>Preparing 150 mesh objects…</small></div>
+              <div class="viewport-hud hud-left"><span>HEADING</span><strong id="heading-value">042°</strong><small>NORTH EAST</small></div>
+              <div class="viewport-hud hud-right"><span>SPEED</span><strong id="speed-value">0.0</strong><small>KNOTS</small></div>
+              <div class="viewport-hint">Drag · Zoom · Double-click reset</div>
+            </div>
+            <div class="telemetry-strip"><div><small>Latitude</small><strong id="latitude-value">−7.24218</strong></div><div><small>Longitude</small><strong id="longitude-value">112.78942</strong></div><div><small>Depth</small><strong id="depth-value">18.4 m</strong></div><div><small>Offset</small><strong id="offset-value">0.0 m</strong></div><div><small>Latency</small><strong class="good" id="remote-latency">38 ms</strong></div><div><small>Packet loss</small><strong id="packet-loss">0.02%</strong></div></div>
+          </article>
+
+          <aside class="remote-controls">
+            <article class="panel control-panel">
+              <div class="panel-head"><div><h2>Motion control</h2></div><span class="control-lock" id="control-lock">LOCKED</span></div>
+              <div class="arm-control"><label><input type="checkbox" id="safety-confirm"> Control authorization confirmed</label><button id="arm-button">Enable controls</button></div>
+              <div class="controller-deck disabled" id="controller-deck">
+                <div class="stick-block">
+                  <div class="joystick compact" id="joystick-left" data-stick="left"><span class="joystick-axis x"></span><span class="joystick-axis y"></span><button id="joystick-left-knob" aria-label="Depth and yaw joystick"></button><i>↑</i><b>↓</b><em>↺</em><u>↻</u></div>
+                  <strong>DEPTH / YAW</strong><small><span id="heave-value">+0%</span> · <span id="yaw-value">+0%</span></small>
+                </div>
+                <div class="stick-block">
+                  <div class="joystick compact" id="joystick-right" data-stick="right"><span class="joystick-axis x"></span><span class="joystick-axis y"></span><button id="joystick-right-knob" aria-label="Surge and sway joystick"></button><i>↑</i><b>↓</b><em>←</em><u>→</u></div>
+                  <strong>SURGE / SWAY</strong><small><span id="surge-value">+0%</span> · <span id="sway-value">+0%</span></small>
+                </div>
+              </div>
+              <label class="throttle-label"><span>Thruster limit <b id="throttle-value">35%</b></span><input type="range" id="throttle" min="0" max="100" value="35" disabled></label>
+              <div class="control-actions"><button id="reset-pose">Reset position</button><span>Hold stick to move</span></div>
+            </article>
+
+            <article class="panel permissive-panel">
+              <div class="panel-head"><div><h2>5 of 5 ready</h2></div></div>
+              <ul><li><i></i>Edge link authenticated <b>PASS</b></li><li><i></i>Navigation data fresh <b>PASS</b></li><li><i></i>Geofence clear <b>PASS</b></li><li><i></i>Local E-stop healthy <b>PASS</b></li><li><i></i>Thruster controller ready <b>PASS</b></li></ul>
+            </article>
+
+            <button class="remote-stop" id="remote-stop"><span>■</span><div><strong>Controlled stop</strong><small>Return all commands to neutral</small></div></button>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="detail-dialog">
+    <form method="dialog">
+      <button class="dialog-close" aria-label="Close">×</button>
+      <h2 id="dialog-title">Subsystem</h2>
+      <div class="detail-state"><span class="unit-dot"></span><strong id="detail-status">ONLINE · HEALTHY</strong><small id="detail-updated">Updated just now</small></div>
+      <div class="detail-metrics"><div><small id="detail-label-1">Operating state</small><strong id="detail-value-1">RUNNING</strong></div><div><small id="detail-label-2">Data quality</small><strong id="detail-value-2">GOOD</strong></div><div><small id="detail-label-3">Runtime</small><strong id="detail-value-3">124.6 h</strong></div><div><small id="detail-label-4">Maintenance</small><strong id="detail-value-4">34 days</strong></div></div>
+      <p class="dialog-note" id="detail-note">Control values remain protected by operating mode, user role, data freshness, and local safety permissives.</p>
+      <button class="primary-button" value="close">Close detail</button>
+    </form>
+  </dialog>
+
+  <dialog id="stop-dialog">
+    <form method="dialog">
+      <span class="danger-symbol">■</span><p class="eyebrow">CONTROLLED SEQUENCE</p><h2>Stop unit MC-01?</h2>
+      <p>The system will stop the inlet, clear material from the process, cool down, and enter the SAFE state.</p>
+      <label><span>Reason for action</span><textarea id="stop-reason" placeholder="Enter the reason for stopping…" required></textarea></label>
+      <div class="dialog-actions"><button value="cancel" class="secondary-button">Cancel</button><button id="confirm-stop" value="default" class="danger-button">Confirm controlled stop</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><div><strong>Alarm acknowledged</strong><small>Event recorded in audit trail</small></div></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
