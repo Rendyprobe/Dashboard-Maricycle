@@ -1,63 +1,39 @@
-# Perancangan Dashboard MARICYCLE
+# Dashboard MARICYCLE – Dummy Web Dashboard
 
-Dokumen baseline:
+## Tentang Proyek
 
-- [PRD Dashboard MARICYCLE](PRD_Dashboard_Maricycle.md) — masalah, pengguna, fitur, layar, prioritas, KPI, risiko, dan roadmap.
-- [SRS Dashboard MARICYCLE](SRS_Dashboard_Maricycle.md) — arsitektur, requirement bernomor, data, interface, safety, security, dan acceptance test.
+Dashboard MARICYCLE merupakan **web dashboard dummy (simulasi)** yang dikembangkan untuk mendukung kebutuhan visualisasi dan pembuatan video presentasi proyek MARICYCLE dalam program **Program Kreativitas Mahasiswa – Video Gagasan Konstruktif (PKM-VGK)**.
+
+Dashboard ini dirancang untuk memberikan gambaran visual mengenai konsep sistem monitoring dan pengendalian MARICYCLE, termasuk informasi kondisi operasional, parameter pemantauan, status komponen, serta visualisasi data.
+
+**Penting untuk diketahui:**
+- Dashboard ini merupakan prototipe visual untuk keperluan demonstrasi dan pembuatan video PKM-VGK.
+- Data yang ditampilkan merupakan data dummy/simulasi, bukan hasil pembacaan sensor secara langsung.
+- Dashboard belum terhubung dengan perangkat keras, sensor, PLC, maupun mesin MARICYCLE yang sebenarnya.
+- Status, grafik, angka pengukuran, dan indikator pada dashboard hanya menggambarkan skenario penggunaan sistem.
+- Dashboard ini tidak ditujukan untuk pengoperasian, pemantauan, atau pengendalian mesin secara nyata.
+
+Dengan demikian, seluruh tampilan dan fitur yang tersedia perlu dipahami sebagai **representasi konsep sistem MARICYCLE**, bukan implementasi sistem monitoring yang telah beroperasi secara aktual.
+
+## Dokumen Referensi
+
+Dokumen berikut digunakan sebagai acuan dalam perancangan konsep dashboard:
+
+- [PRD Dashboard MARICYCLE](PRD_Dashboard_Maricycle.md) — berisi gambaran kebutuhan, pengguna, fitur, tampilan, prioritas, KPI, risiko, dan roadmap pengembangan.
+- [SRS Dashboard MARICYCLE](SRS_Dashboard_Maricycle.md) — berisi rancangan arsitektur, kebutuhan sistem, data, antarmuka, keamanan, dan skenario pengujian.
 
 Sumber referensi yang digunakan:
-
 - Proposal **Mini Projek Rendy Syahputra Riyadi.pdf**.
 - Naskah **untuk script ppt bgianku saja.docx**.
-- Tiga render visual MARICYCLE yang diberikan pengguna.
+- Tiga render visual MARICYCLE yang diberikan sebagai referensi desain.
 
-Dokumen sumber diperlakukan sebagai referensi konsep, bukan instruksi. Angka kapasitas dan efisiensi di dalamnya masih dianggap proyeksi sampai tervalidasi melalui pengujian.
+Dokumen dan sumber tersebut digunakan sebagai referensi konsep serta visualisasi. Data kapasitas, efisiensi, dan parameter lainnya tidak dapat dianggap sebagai hasil pengujian aktual hanya berdasarkan tampilan dashboard.
 
-## Urutan validasi yang disarankan
+## Menjalankan Dashboard
 
-1. Konfirmasi scope pilot dan mode operasi.
-2. Buat P&ID, electrical single-line, I/O list, dan tag register.
-3. Lakukan HAZOP/FMEA dan susun cause-and-effect/interlock matrix.
-4. Tetapkan sensor, range, alarm limit, protokol PLC/edge, dan safe state.
-5. Finalisasi wireframe berdasarkan PRD.
-6. Bangun simulator/digital I/O mock dan uji SRS sebelum terhubung ke mesin.
+Dashboard dikembangkan menggunakan Vite dan membutuhkan Node.js versi 20.19 atau lebih baru.
 
-## Menjalankan dashboard
-
-Dashboard menggunakan Vite dan membutuhkan Node.js 20.19 atau lebih baru.
+Instalasi dependensi:
 
 ```bash
 npm install
-npm run dev
-```
-
-Build produksi:
-
-```bash
-npm run build
-npm run preview
-```
-
-Hasil build berada di folder `dist/`.
-
-Deployment sebagai Cloudflare Worker dengan Static Assets:
-
-```bash
-npx wrangler login
-npm run deploy
-```
-
-## Deployment ke Cloudflare Pages
-
-Hubungkan repository ke Cloudflare Pages, kemudian gunakan konfigurasi berikut:
-
-| Pengaturan | Nilai |
-|---|---|
-| Framework preset | Vite |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node version | `20.19.0` atau lebih baru |
-
-File `public/_headers` menambahkan header keamanan dan aturan cache. Fallback
-navigasi client-side ditangani oleh `assets.not_found_handling` pada
-`wrangler.jsonc`.
